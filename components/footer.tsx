@@ -1,129 +1,62 @@
-"use client"
+import { Github, Instagram, Linkedin } from "lucide-react"
 
-import { motion } from "framer-motion"
+const navigation = [
+  { name: "Sobre mí", href: "#about" },
+  { name: "Proyectos", href: "#projects" },
+  { name: "Habilidades", href: "#skills" },
+  { name: "Contacto", href: "#contact" },
+]
+
+const socialLinks = [
+  { name: "GitHub", href: "https://github.com/Antonio-Naoki", icon: Github },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/antonio-morales-23b781266", icon: Linkedin },
+  { name: "Instagram", href: "https://www.instagram.com/antoniomorales2129?igsh=YzljYTk1ODg3Zg==", icon: Instagram },
+]
 
 export default function Footer() {
-  // Función para manejar la navegación suave a las secciones
-  const scrollToSection = (sectionId: string) => {
-    const section = document.getElementById(sectionId)
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
   return (
-    <footer className="relative py-6 xs:py-7 sm:py-8 md:py-10 lg:py-12 px-4 sm:px-6 overflow-hidden bg-gray-100 dark:bg-transparent">
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-10 xs:h-12 sm:h-14 md:h-16 lg:h-20"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(59,130,246,0.3) 0%, rgba(139,92,246,0.3) 50%, rgba(6,182,212,0.3) 100%)",
-          }}
-          animate={{
-            y: [0, -10, -15, 0],
-            scaleX: [1, 1.05, 1.1, 1],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Number.POSITIVE_INFINITY,
-            repeatType: "reverse",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-6 xs:h-7 sm:h-8 md:h-10 lg:h-12"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(59,130,246,0.4) 0%, rgba(139,92,246,0.4) 50%, rgba(6,182,212,0.4) 100%)",
-          }}
-          animate={{
-            y: [0, -5, -10, 0],
-            scaleX: [1, 1.03, 1.05, 1],
-          }}
-          transition={{
-            duration: 4,
-            delay: 0.5,
-            repeat: Number.POSITIVE_INFINITY,
-            repeatType: "reverse",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-3 xs:h-3.5 sm:h-4 md:h-5 lg:h-6"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(59,130,246,0.5) 0%, rgba(139,92,246,0.5) 50%, rgba(6,182,212,0.5) 100%)",
-          }}
-          animate={{
-            y: [0, -3, -5, 0],
-            scaleX: [1, 1.01, 1.03, 1],
-          }}
-          transition={{
-            duration: 3,
-            delay: 1,
-            repeat: Number.POSITIVE_INFINITY,
-            repeatType: "reverse",
-          }}
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 xs:gap-5 sm:gap-6 md:gap-8">
-          <div className="md:col-span-2">
-            <h3 className="text-base xs:text-lg sm:text-xl font-bold mb-2 xs:mb-2.5 sm:mb-3 md:mb-4 text-gray-900 dark:text-white">
-              Antonio Morales
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-3 xs:mb-4 text-[10px] xs:text-xs sm:text-sm">
-              Desarrollador de Software especializado en crear experiencias digitales excepcionales.
+    <footer className="border-t border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-900/30">
+      <div className="section-shell py-12">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-center">
+          <div>
+            <a href="#hero" className="text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
+              Antonio Morales<span className="text-indigo-600 dark:text-indigo-400">.</span>
+            </a>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
+              Desarrollador de software especializado en experiencias web y móviles.
             </p>
           </div>
 
-          <div>
-            <h4 className="text-sm xs:text-base sm:text-lg font-semibold mb-2 xs:mb-2.5 sm:mb-3 md:mb-4 text-gray-900 dark:text-white">
-              Enlaces rápidos
-            </h4>
-            <ul className="space-y-1 xs:space-y-1.5 sm:space-y-2">
-              {[
-                { name: "Inicio", id: "hero" },
-                { name: "Sobre mí", id: "about" },
-                { name: "Proyectos", id: "projects" },
-                { name: "Habilidades", id: "skills" },
-                { name: "Contacto", id: "contact" },
-              ].map((item) => (
-                <li key={item.name}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-[10px] xs:text-xs sm:text-sm text-left"
-                  >
-                    {item.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Navegación del pie de página">
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
 
-          <div>
-            <h4 className="text-sm xs:text-base sm:text-lg font-semibold mb-2 xs:mb-2.5 sm:mb-3 md:mb-4 text-gray-900 dark:text-white">
-              Servicios
-            </h4>
-            <ul className="space-y-1 xs:space-y-1.5 sm:space-y-2">
-              {["Desarrollo Web", "Aplicaciones Móviles", "UI/UX Design", "Consultoría"].map((item) => (
-                <li key={item}>
-                  <button
-                    onClick={() => scrollToSection("contact")}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-[10px] xs:text-xs sm:text-sm text-left"
-                  >
-                    {item}
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="flex gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:text-slate-400 dark:hover:text-indigo-400"
+              >
+                <social.icon size={17} />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-6 xs:mt-7 sm:mt-8 md:mt-10 lg:mt-12 pt-4 xs:pt-5 sm:pt-6 md:pt-8 border-t border-gray-300 dark:border-gray-800 text-center text-gray-500 dark:text-gray-500">
-          <p className="text-[10px] xs:text-xs sm:text-sm">
-            © {new Date().getFullYear()} Antonio Morales. Todos los derechos reservados.
-          </p>
+        <div className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-white/10 dark:text-slate-500">
+          © {new Date().getFullYear()} Antonio Morales. Todos los derechos reservados.
         </div>
       </div>
     </footer>

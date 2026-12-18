@@ -1,11 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { useRef } from "react"
 import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
-import { Github, ExternalLink } from "lucide-react"
+import { motion } from "framer-motion"
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react"
 
 const projects = [
   {
@@ -23,7 +20,8 @@ const projects = [
   {
     id: 1,
     title: "DigiMedApp",
-    description: "Como programador de aplicaciones y experto en IA, desarrollé un sistema de gestión de consultas médicas con integración de inteligencia artificial para diagnóstico predictivo.",
+    description:
+      "Sistema de gestión de consultas médicas con integración de inteligencia artificial para apoyar el diagnóstico predictivo.",
     image: "https://i.postimg.cc/gcMmCWJC/img-2.jpg",
     technologies: ["Flutter", "Firebase", "GraphQL", "IA"],
     github: "https://github.com/Antonio-Naoki/digimedapp",
@@ -59,22 +57,23 @@ const projects = [
     id: 2,
     title: "ClickOnInformationDanger",
     description:
-      "Demostración educativa sobre huella digital que muestra en tiempo real la información que los sitios web pueden recopilar de tu dispositivo.",
+      "Demostración educativa sobre huella digital que muestra en tiempo real la información que los sitios web pueden recopilar de un dispositivo.",
     image: "https://i.postimg.cc/9MKV80QL/imagen9.png",
-    technologies: ["HTML5", "CSS3", "JavaScript", "API Geolocalización", "Fingerprinting"],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Geolocalización"],
     github: "https://github.com/Antonio-Naoki/ClickOnInformationDanger",
     live: "https://clickoninformationdanger.netlify.app",
-    type: "Proyecto Educativo (Web)",
+    type: "Proyecto educativo (Web)",
     featured: false,
   },
   {
     id: 3,
     title: "Nuevo Portafolio Web",
-    description: "Este proyecto es una muestra de mis servicios de desarrollo de páginas web, una versión actualizada de mi portafolio con diseño moderno y tecnologías de vanguardia.",
+    description:
+      "Portafolio personal con diseño responsive, modo oscuro y animaciones discretas para presentar experiencia, proyectos y servicios.",
     image: "https://i.postimg.cc/wv5grS8j/mg-3.png",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     github: "https://github.com/Antonio-Naoki/nuevo-portafolio-web",
-    live: "https://v0-modern-software-website-six.vercel.app/",
+    live: "https://antonio-morales.vercel.app/",
     type: "Aplicación web (Next.js)",
     featured: false,
   },
@@ -88,6 +87,7 @@ const projects = [
     github: "https://github.com/Antonio-Naoki/priver_movie_app",
     live: "#",
     type: "Aplicación móvil (Flutter)",
+    featured: false,
   },
   {
     id: 5,
@@ -99,6 +99,7 @@ const projects = [
     github: "https://github.com/Antonio-Naoki/cerdo_app",
     live: "#",
     type: "Aplicación móvil (Flutter)",
+    featured: false,
   },
   {
     id: 6,
@@ -110,6 +111,7 @@ const projects = [
     github: "https://github.com/Antonio-Naoki/dolar_estado_ve",
     live: "#",
     type: "Web scraping (Python)",
+    featured: false,
   },
   {
     id: 7,
@@ -121,241 +123,149 @@ const projects = [
     github: "https://github.com/Antonio-Naoki/filter-emails",
     live: "#",
     type: "Aplicación web (Python)",
+    featured: false,
   },
 ]
 
-export default function Projects() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  })
+type Project = (typeof projects)[number]
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1])
-  const y = useTransform(scrollYProgress, [0, 0.2], [100, 0])
+export default function Projects() {
+  const featuredProject = projects.find((project) => project.featured)
+  const otherProjects = projects.filter((project) => !project.featured)
 
   return (
-    <section
-      id="projects"
-      ref={ref}
-      className="min-h-screen py-12 xs:py-14 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-white dark:bg-transparent subtle-texture"
-    >
-      <motion.div style={{ opacity, y }} className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+    <section id="projects" className="py-24 sm:py-28">
+      <div className="section-shell">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold mb-6 xs:mb-7 sm:mb-8 md:mb-10 lg:mb-12 text-center gradient-text text-shadow"
+          className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
         >
-          Proyectos
-        </motion.h2>
+          <div className="max-w-2xl">
+            <p className="section-kicker">Trabajo seleccionado</p>
+            <h2 className="section-title">Proyectos que combinan producto y tecnología.</h2>
+          </div>
+          <a
+            href="https://github.com/Antonio-Naoki"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+          >
+            Explorar GitHub <ArrowUpRight size={17} />
+          </a>
+        </motion.div>
 
-        {/* Featured Project */}
-        {projects
-          .filter((p) => p.featured)
-          .map((project) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="mb-8 xs:mb-9 sm:mb-10 md:mb-12 lg:mb-16"
-            >
-              <div className="bg-gray-100/80 dark:bg-gray-900/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-300 dark:border-gray-800 gradient-border card-hover">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xs:gap-4 sm:gap-5 md:gap-6">
-                  <div className="relative h-48 xs:h-52 sm:h-56 md:h-auto order-1 overflow-hidden group">
-                    <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.5 }} className="h-full w-full">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        unoptimized
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </motion.div>
-                    <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-10">
-                      <Badge className="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-[10px] xs:text-xs shadow-md">
-                        Destacado
-                      </Badge>
-                    </div>
-                  </div>
-                  <div className="p-3 xs:p-4 sm:p-5 md:p-6 flex flex-col justify-center order-2">
-                    <div className="mb-2">
-                      <Badge
-                        variant="outline"
-                        className="bg-purple-900/20 text-purple-400 border-purple-500/30 text-[10px] xs:text-xs"
-                      >
-                        {project.type}
-                      </Badge>
-                    </div>
-                    <h3 className="text-lg xs:text-xl sm:text-2xl font-bold mb-2 text-gray-900 dark:text-white">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-3 xs:mb-4 text-xs xs:text-sm sm:text-base">
-                      {project.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 xs:gap-2 mb-3 xs:mb-4">
-                      {project.technologies.map((tech) => (
-                        <Badge
-                          key={tech}
-                          variant="outline"
-                          className="bg-blue-900/20 text-blue-400 border-blue-500/30 text-[10px] xs:text-xs"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    <div className="flex space-x-3 xs:space-x-4">
-                      <motion.a
-                        href={project.github}
-                        className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5 xs:gap-2 group"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub Repository"
-                        whileHover={{ x: 3 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                      >
-                        <Github
-                          size={14}
-                          className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform"
-                        />
-                        <span className="text-xs xs:text-sm sm:text-base">Ver código</span>
-                      </motion.a>
-                      {project.live && project.live !== "#" && (
-                        <motion.a
-                          href={project.live}
-                          className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5 xs:gap-2 group"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Live Demo"
-                          whileHover={{ x: 3 }}
-                          transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                        >
-                          <ExternalLink
-                            size={14}
-                            className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform"
-                          />
-                          <span className="text-xs xs:text-sm sm:text-base">Ver demo</span>
-                        </motion.a>
-                      )}
-                    </div>
-                  </div>
-                </div>
+        {featuredProject && (
+          <motion.article
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-8 overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.035]"
+          >
+            <div className="grid lg:grid-cols-2">
+              <div className="relative min-h-64 overflow-hidden sm:min-h-80 lg:min-h-[440px]">
+                <Image
+                  src={featuredProject.image}
+                  alt={`Portada de ${featuredProject.title}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 hover:scale-[1.02]"
+                />
               </div>
-            </motion.div>
-          ))}
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                <div className="mb-5 flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white">Proyecto actual</span>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{featuredProject.type}</span>
+                </div>
+                <h3 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+                  {featuredProject.title}
+                </h3>
+                <p className="mt-5 leading-7 text-slate-600 dark:text-slate-400">{featuredProject.description}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {featuredProject.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <ProjectLinks project={featuredProject} featured />
+              </div>
+            </div>
+          </motion.article>
+        )}
 
-        {/* Other Projects */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 xs:gap-5 sm:gap-6 md:gap-8">
-          {projects
-            .filter((p) => !p.featured)
-            .map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
+        <div className="grid gap-6 md:grid-cols-2">
+          {otherProjects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
 
-function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
-  const [isHovered, setIsHovered] = useState(false)
-
+function ProjectLinks({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      className="bg-gray-100/80 dark:bg-gray-900/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-300 dark:border-gray-800 gradient-border card-hover"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div className="relative h-32 xs:h-36 sm:h-40 md:h-48 overflow-hidden group">
-        <motion.div
-          style={{
-            y: isHovered ? -10 : 0,
-            scale: isHovered ? 1.05 : 1,
-          }}
-          transition={{ duration: 0.4 }}
-          className="absolute inset-0"
+    <div className={`mt-7 flex flex-wrap gap-3 ${featured ? "" : "mt-auto pt-1"}`}>
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/5"
+      >
+        <Github size={16} /> Ver código
+      </a>
+      {project.live !== "#" && (
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
         >
-          <Image
-            src={project.image || "/placeholder.svg"}
-            alt={project.title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
-            unoptimized
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        </motion.div>
-        <div className="absolute top-3 left-3 z-10">
-          <Badge
-            variant="outline"
-            className="bg-purple-900/20 text-purple-400 border-purple-500/30 text-[10px] xs:text-xs backdrop-blur-sm"
-          >
-            {project.type}
-          </Badge>
-        </div>
+          <ExternalLink size={16} /> Ver demo
+        </a>
+      )}
+    </div>
+  )
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3) }}
+      viewport={{ once: true }}
+      className="surface-card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-slate-950/5 dark:hover:border-indigo-400/30"
+    >
+      <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900">
+        <Image
+          src={project.image}
+          alt={`Portada de ${project.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
       </div>
-
-      <div className="p-3 xs:p-4 sm:p-5 md:p-6">
-        <h3 className="text-base xs:text-lg sm:text-xl font-bold mb-2 text-gray-900 dark:text-white">
-          {project.title}
-        </h3>
-        <p className="text-gray-600 dark:text-gray-400 mb-3 xs:mb-4 text-[10px] xs:text-xs sm:text-sm">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1 xs:gap-1.5 sm:gap-2 mb-3 xs:mb-4">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <p className="mb-3 text-xs font-medium text-indigo-600 dark:text-indigo-400">{project.type}</p>
+        <h3 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white">{project.title}</h3>
+        <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">{project.description}</p>
+        <div className="my-5 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <Badge
-              key={tech}
-              variant="outline"
-              className="bg-blue-900/20 text-blue-400 border-blue-500/30 text-[10px] xs:text-xs"
-            >
+            <span key={tech} className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:bg-white/5 dark:text-slate-400">
               {tech}
-            </Badge>
+            </span>
           ))}
         </div>
-
-        <div className="flex space-x-3 xs:space-x-4">
-          <motion.a
-            href={project.github}
-            className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5 xs:gap-2 group"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub Repository"
-            whileHover={{ x: 3 }}
-            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-          >
-            <Github size={14} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform" />
-            <span className="text-[10px] xs:text-xs sm:text-sm">Ver código</span>
-          </motion.a>
-          {project.live && project.live !== "#" && (
-            <motion.a
-              href={project.live}
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5 xs:gap-2 group"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Live Demo"
-              whileHover={{ x: 3 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              <ExternalLink
-                size={14}
-                className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform"
-              />
-              <span className="text-[10px] xs:text-xs sm:text-sm">Ver demo</span>
-            </motion.a>
-          )}
-        </div>
+        <ProjectLinks project={project} />
       </div>
-    </motion.div>
+    </motion.article>
   )
 }

@@ -9,6 +9,18 @@ import { Github, ExternalLink } from "lucide-react"
 
 const projects = [
   {
+    id: 8,
+    title: "Ubiko Mobile",
+    description:
+      "Proyecto en el que trabajo actualmente: aplicación inmobiliaria para descubrir y gestionar propiedades en Venezuela, con mapas interactivos, tours virtuales 360°, favoritos y notificaciones en tiempo real.",
+    image: "/images/ubiko.webp",
+    technologies: ["Flutter", "Dart", "Firebase", "Google Maps", "BLoC"],
+    github: "https://github.com/Ubiko-C-A/Ubiko-Mobile/tree/develop",
+    live: "https://play.google.com/store/apps/details?id=ve.com.ubiko.app",
+    type: "Aplicación móvil (Flutter)",
+    featured: true,
+  },
+  {
     id: 1,
     title: "DigiMedApp",
     description: "Como programador de aplicaciones y experto en IA, desarrollé un sistema de gestión de consultas médicas con integración de inteligencia artificial para diagnóstico predictivo.",
@@ -17,7 +29,31 @@ const projects = [
     github: "https://github.com/Antonio-Naoki/digimedapp",
     live: "https://play.google.com/store/apps/details?id=app.priver.digimed",
     type: "Aplicación móvil (Flutter)",
-    featured: true,
+    featured: false,
+  },
+  {
+    id: 9,
+    title: "Analizador de Inteligencia IP",
+    description:
+      "Herramienta OSINT para analizar direcciones IP con inteligencia de amenazas, DNS, WHOIS, geolocalización y exportación de reportes.",
+    image: "/images/analizador-ip.svg",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "Tailwind CSS"],
+    github: "https://github.com/Antonio-Naoki/Analizador-de-inteligencia-IP",
+    live: "https://analizador-de-inteligencia-ip.vercel.app/",
+    type: "Aplicación web (OSINT)",
+    featured: false,
+  },
+  {
+    id: 10,
+    title: "Convertidor de PDF a ENT",
+    description:
+      "Script que extrae datos de facturas PDF y genera archivos .ent compatibles con lectores fiscales, automatizando el proceso de conversión.",
+    image: "/images/convertidor-pdf-ent.svg",
+    technologies: ["Python", "PyPDF2", "Automatización"],
+    github: "https://github.com/Antonio-Naoki/convertidor-de-.pdf-a-.ent",
+    live: "#",
+    type: "Automatización (Python)",
+    featured: false,
   },
   {
     id: 2,

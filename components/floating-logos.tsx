@@ -152,7 +152,7 @@ export default function FloatingLogos() {
       // Nuevo logo de Android
       {
         id: "android",
-        src: "https://imgs.search.brave.com/EuZUZ5Y0ZTr-hanJUbdTgr-QzPNyrDD_JL1LU5V9YTQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy9j/L2MxL0FuZHJvaWRf/U3R1ZGlvX2ljb25f/KDIwMjMpLnN2Zw",
+        src: "/images/android.svg",
         alt: "Android Logo",
         color: "#3DDC84",
         size: { width: 60, height: 60 },

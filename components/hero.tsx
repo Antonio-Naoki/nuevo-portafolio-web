@@ -45,7 +45,7 @@ export default function Hero() {
     },
     {
       name: "Android",
-      icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Android_robot.svg/1745px-Android_robot.svg.png",
+      icon: "/images/android.svg",
       color: "#3DDC84",
     },
     {
@@ -76,11 +76,12 @@ export default function Hero() {
     },
     {
       name: "Linux",
-      icon: "https://usercontent.one/wp/roskilde-computerstue.dk/wp-content/uploads/2022/12/linux-tux-1-logo-png-transparent-2235685042-1024x1024.png?media=1754905682",
+      icon: "/images/linux.svg",
       color: "#0b4504ff",
-    }, {
+    },
+    {
       name: "SEO",
-      icon: "https://www.je-consulting.co.uk/wp-content/uploads/2024/04/SEO-%E2%80%93-Is-it-really-worth-it.png",
+      icon: "/images/seo.svg",
       color: "#900c8cff",
     },
   ]

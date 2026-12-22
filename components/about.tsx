@@ -3,14 +3,11 @@
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Check, Download } from "lucide-react"
-
-const principles = [
-  "Productos útiles, accesibles y centrados en las personas.",
-  "Código mantenible que pueda crecer con cada proyecto.",
-  "Tecnología e IA aplicadas con un propósito concreto.",
-]
+import { useLanguage } from "./language-provider"
 
 export default function About() {
+  const { copy } = useLanguage()
+
   return (
     <section id="about" className="bg-slate-50 py-24 dark:bg-slate-900/30 sm:py-28">
       <div className="section-shell">
@@ -25,7 +22,7 @@ export default function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-slate-200 dark:bg-slate-800">
               <Image
                 src="/imagen-about.jpeg"
-                alt="Antonio Morales, desarrollador de software"
+                alt={copy.about.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover object-center"
@@ -39,19 +36,16 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <p className="section-kicker">Sobre mí</p>
-            <h2 className="section-title">Software pensado para las personas.</h2>
+            <p className="section-kicker">{copy.about.kicker}</p>
+            <h2 className="section-title">{copy.about.title}</h2>
             <div className="mt-6 space-y-4 text-base leading-7 text-slate-600 dark:text-slate-400">
-              <p>
-                Soy desarrollador de software y programador freelancer con más de cuatro años de experiencia creando aplicaciones móviles y soluciones web.
-              </p>
-              <p>
-                Me interesa entender cada problema antes de escribir código. Así puedo construir experiencias claras, rápidas y visualmente cuidadas que aporten valor desde el primer día.
-              </p>
+              {copy.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="mt-8 space-y-4">
-              {principles.map((principle) => (
+              {copy.about.principles.map((principle) => (
                 <div key={principle} className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
                     <Check size={13} strokeWidth={2.5} />
@@ -67,19 +61,19 @@ export default function About() {
                 download
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
               >
-                <Download size={17} /> Descargar CV
+                <Download size={17} /> {copy.about.downloadCv}
               </a>
               <div className="flex h-12 items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 dark:border-white/10 dark:bg-white/5">
                 <span className="text-2xl font-semibold tracking-tight text-indigo-600 dark:text-indigo-400">4+</span>
                 <span className="max-w-20 text-[11px] font-medium leading-4 text-slate-500 dark:text-slate-400">
-                  años creando software
+                  {copy.about.years}
                 </span>
               </div>
               <a
                 href="#contact"
                 className="text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-500 dark:text-indigo-400"
               >
-                Hablemos de tu proyecto →
+                {copy.about.projectLink}
               </a>
             </div>
           </motion.div>

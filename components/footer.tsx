@@ -1,11 +1,14 @@
+"use client"
+
 import { Github, Instagram, Linkedin } from "lucide-react"
+import { useLanguage } from "./language-provider"
 
 const navigation = [
-  { name: "Sobre mí", href: "#about" },
-  { name: "Proyectos", href: "#projects" },
-  { name: "Habilidades", href: "#skills" },
-  { name: "Contacto", href: "#contact" },
-]
+  { name: "about", href: "#about" },
+  { name: "projects", href: "#projects" },
+  { name: "skills", href: "#skills" },
+  { name: "contact", href: "#contact" },
+] as const
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/Antonio-Naoki", icon: Github },
@@ -14,6 +17,8 @@ const socialLinks = [
 ]
 
 export default function Footer() {
+  const { copy } = useLanguage()
+
   return (
     <footer className="border-t border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-900/30">
       <div className="section-shell py-12">
@@ -23,18 +28,18 @@ export default function Footer() {
               Antonio Morales<span className="text-indigo-600 dark:text-indigo-400">.</span>
             </a>
             <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
-              Desarrollador de software especializado en experiencias web y móviles.
+              {copy.footer.tagline}
             </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Navegación del pie de página">
+          <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label={copy.footer.navigationAria}>
             {navigation.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className="text-sm text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
               >
-                {item.name}
+                {copy.nav[item.name]}
               </a>
             ))}
           </nav>
@@ -56,7 +61,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-white/10 dark:text-slate-500">
-          © {new Date().getFullYear()} Antonio Morales. Todos los derechos reservados.
+          © {new Date().getFullYear()} Antonio Morales. {copy.footer.rights}
         </div>
       </div>
     </footer>

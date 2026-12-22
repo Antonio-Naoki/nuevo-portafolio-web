@@ -4,6 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import CustomCursor from "@/components/custom-cursor";
+import { LanguageProvider } from "@/components/language-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -108,8 +110,11 @@ export default function RootLayout({
           disableTransitionOnChange={false}
           storageKey="antonio-theme-preference"
         >
-          {children}
-          <Toaster />
+          <LanguageProvider>
+            {children}
+            <CustomCursor />
+            <Toaster />
+          </LanguageProvider>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

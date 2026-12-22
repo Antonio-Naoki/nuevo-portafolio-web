@@ -106,6 +106,51 @@
   }
 }
 
+.custom-cursor {
+  --cursor-accent: #4f46e5;
+  --cursor-accent-current: var(--cursor-accent);
+  --cursor-hover: rgb(79 70 229 / 0.08);
+}
+
+.dark .custom-cursor {
+  --cursor-accent: #818cf8;
+  --cursor-hover: rgb(129 140 248 / 0.1);
+}
+
+.custom-cursor-ring {
+  border-color: var(--cursor-accent-current);
+  box-shadow: 0 0 24px rgb(79 70 229 / 0.1);
+  backdrop-filter: blur(3px);
+}
+
+.dark .custom-cursor-ring {
+  box-shadow: 0 0 24px rgb(129 140 248 / 0.14);
+}
+
+.custom-cursor-dot {
+  background: var(--cursor-accent-current);
+  box-shadow: 0 0 10px rgb(99 102 241 / 0.35);
+}
+
+.custom-cursor-halo {
+  background: radial-gradient(circle, rgb(99 102 241 / 0.14) 0%, rgb(99 102 241 / 0.05) 38%, transparent 70%);
+}
+
+.custom-cursor-ripple {
+  border-color: var(--cursor-accent-current);
+}
+
+html.custom-cursor-active body,
+html.custom-cursor-active body * {
+  cursor: none !important;
+}
+
+html.custom-cursor-active body input,
+html.custom-cursor-active body textarea,
+html.custom-cursor-active body [contenteditable="true"] {
+  cursor: text !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

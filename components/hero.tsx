@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowRight, Github, Globe2, Linkedin, Smartphone, Sparkles } from "lucide-react"
+import { useLanguage } from "./language-provider"
 
 const technologies = [
   {
@@ -32,29 +33,16 @@ const technologies = [
   },
   { name: "JavaScript", icon: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" },
   { name: "Gemini", icon: "/images/gemini.svg" },
+  { name: "Supabase", icon: "/images/supabase.svg" },
+  { name: "Claude", icon: "/images/claude.svg" },
   { name: "Linux", icon: "/images/linux.svg" },
   { name: "SEO", icon: "/images/seo.svg" },
 ]
 
-const services = [
-  {
-    icon: Smartphone,
-    title: "Aplicaciones móviles",
-    description: "Productos multiplataforma con Flutter, rápidos y fáciles de usar.",
-  },
-  {
-    icon: Globe2,
-    title: "Experiencias web",
-    description: "Sitios y aplicaciones modernas, accesibles y adaptados a cada dispositivo.",
-  },
-  {
-    icon: Sparkles,
-    title: "Soluciones con IA",
-    description: "Automatización e inteligencia artificial aplicadas a necesidades reales.",
-  },
-]
+const serviceIcons = [Smartphone, Globe2, Sparkles]
 
 export default function Hero() {
+  const { copy } = useLanguage()
   return (
     <section id="hero" className="relative flex min-h-screen items-center overflow-hidden pb-20 pt-32 sm:pt-36">
       <div className="hero-grid absolute inset-0" aria-hidden="true" />
@@ -66,25 +54,27 @@ export default function Hero() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
             <h1 className="text-balance text-5xl font-semibold tracking-[-0.055em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
               Antonio Morales.
-              <span className="mt-2 block text-indigo-600 dark:text-indigo-400">Desarrollador de software.</span>
+              <span className="mt-2 block text-indigo-600 dark:text-indigo-400">{copy.hero.role}</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-400">
-              Convierto ideas en productos digitales útiles, combinando desarrollo móvil, web e inteligencia artificial.
+              {copy.hero.intro}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="#projects"
+                data-cursor="view"
+                data-cursor-label={copy.hero.viewLabel}
                 className="group inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500"
               >
-                Ver proyectos
+                {copy.hero.viewProjects}
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 href="#contact"
                 className="inline-flex items-center rounded-full border border-slate-300 bg-white/70 px-6 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
               >
-                Conversemos
+                {copy.hero.talk}
               </a>
             </div>
 
@@ -116,20 +106,23 @@ export default function Hero() {
           >
             <div className="surface-card p-6 shadow-xl shadow-slate-950/5 sm:p-8">
               <div className="mb-7 flex items-center justify-between">
-                <p className="text-sm font-semibold text-slate-950 dark:text-white">Qué puedo construir</p>
+                <p className="text-sm font-semibold text-slate-950 dark:text-white">{copy.hero.servicesTitle}</p>
               </div>
               <div className="space-y-7">
-                {services.map((service) => (
-                  <div key={service.title} className="flex gap-4 border-b border-slate-100 pb-7 last:border-0 last:pb-0 dark:border-white/5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
-                      <service.icon size={21} strokeWidth={1.8} />
+                {copy.hero.services.map((service, index) => {
+                  const Icon = serviceIcons[index]
+                  return (
+                    <div key={service.title} className="flex gap-4 border-b border-slate-100 pb-7 last:border-0 last:pb-0 dark:border-white/5">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
+                        <Icon size={21} strokeWidth={1.8} />
+                      </div>
+                      <div>
+                        <h2 className="font-semibold text-slate-900 dark:text-slate-100">{service.title}</h2>
+                        <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{service.description}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="font-semibold text-slate-900 dark:text-slate-100">{service.title}</h2>
-                      <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{service.description}</p>
-                    </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
 
@@ -142,7 +135,7 @@ export default function Hero() {
           transition={{ duration: 0.65, delay: 0.35 }}
           className="mt-28 border-t border-slate-200/80 pt-8 dark:border-white/10 lg:mt-24"
         >
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Tecnologías con las que trabajo</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">{copy.hero.technologies}</p>
           <div className="flex flex-wrap gap-2.5">
             {technologies.map((tech) => (
               <div

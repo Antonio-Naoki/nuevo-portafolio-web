@@ -21,6 +21,7 @@ import emailjs from "@emailjs/browser"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { useLanguage } from "./language-provider"
 
 type EmailJSConfig = {
   publicKey: string
@@ -36,6 +37,7 @@ const socialLinks = [
 ]
 
 export default function Contact() {
+  const { copy } = useLanguage()
   const formRef = useRef<HTMLFormElement>(null)
   const [formData, setFormData] = useState({ user_name: "", user_email: "", message: "" })
   const [errors, setErrors] = useState({ user_name: "", user_email: "", message: "" })
@@ -66,14 +68,14 @@ export default function Contact() {
 
     switch (name) {
       case "user_name":
-        if (!value.trim()) error = "El nombre es requerido"
+        if (!value.trim()) error = copy.contact.errors.nameRequired
         break
       case "user_email":
-        if (!value.trim()) error = "El email es requerido"
-        else if (!/\S+@\S+\.\S+/.test(value)) error = "Email inválido"
+        if (!value.trim()) error = copy.contact.errors.emailRequired
+        else if (!/\S+@\S+\.\S+/.test(value)) error = copy.contact.errors.emailInvalid
         break
       case "message":
-        if (!value.trim()) error = "El mensaje es requerido"
+        if (!value.trim()) error = copy.contact.errors.messageRequired
         break
     }
 
@@ -103,7 +105,7 @@ export default function Contact() {
       setErrorMessage("")
 
       if (!emailJSConfig?.publicKey || !emailJSConfig?.serviceId || !emailJSConfig?.templateId) {
-        throw new Error("El formulario no está configurado todavía. Escríbeme directamente por email.")
+        throw new Error(copy.contact.errors.notConfigured)
       }
 
       await emailjs.sendForm(emailJSConfig.serviceId, emailJSConfig.templateId, formRef.current!)
@@ -114,7 +116,9 @@ export default function Contact() {
       console.error("Error al enviar email:", error)
       setStatus("error")
       setErrorMessage(
-        error instanceof Error ? error.message : "No se pudo enviar el mensaje. Por favor, intenta nuevamente.",
+        error instanceof Error && error.message === copy.contact.errors.notConfigured
+          ? error.message
+          : copy.contact.errors.sendFailed,
       )
       setTimeout(() => {
         setStatus("idle")
@@ -136,10 +140,10 @@ export default function Contact() {
           viewport={{ once: true }}
           className="mb-12 max-w-2xl"
         >
-          <p className="section-kicker">Contacto</p>
-          <h2 className="section-title">Construyamos algo útil juntos.</h2>
+          <p className="section-kicker">{copy.contact.kicker}</p>
+          <h2 className="section-title">{copy.contact.title}</h2>
           <p className="mt-5 leading-7 text-slate-600 dark:text-slate-400">
-            Cuéntame qué tienes en mente. Puedo ayudarte a convertir una idea en un producto digital claro y funcional.
+            {copy.contact.intro}
           </p>
         </motion.div>
 
@@ -154,10 +158,10 @@ export default function Contact() {
             <div className="relative overflow-hidden bg-slate-950 p-8 text-white sm:p-10">
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" aria-hidden="true" />
               <div className="relative">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-400">Hablemos</p>
-                <h3 className="mt-4 text-3xl font-semibold tracking-tight">¿Tienes una idea? Hagámosla realidad.</h3>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-400">{copy.contact.sideKicker}</p>
+                <h3 className="mt-4 text-3xl font-semibold tracking-tight">{copy.contact.sideTitle}</h3>
                 <p className="mt-4 text-sm leading-6 text-slate-400">
-                  Estoy disponible para proyectos freelance, colaboraciones y nuevas oportunidades.
+                  {copy.contact.sideDescription}
                 </p>
 
                 <div className="mt-10 space-y-6">
@@ -166,7 +170,7 @@ export default function Contact() {
                       <Mail size={19} />
                     </span>
                     <span>
-                      <span className="block text-xs text-slate-500">Email</span>
+                      <span className="block text-xs text-slate-500">{copy.contact.email}</span>
                       <span className="mt-1 block break-all text-sm text-slate-200 transition-colors group-hover:text-white">
                         antoniomorale111@gmail.com
                       </span>
@@ -177,7 +181,7 @@ export default function Contact() {
                       <Phone size={19} />
                     </span>
                     <span>
-                      <span className="block text-xs text-slate-500">Teléfono</span>
+                      <span className="block text-xs text-slate-500">{copy.contact.phone}</span>
                       <span className="mt-1 block text-sm text-slate-200 group-hover:text-white">+58 414-4026495</span>
                     </span>
                   </a>
@@ -186,14 +190,14 @@ export default function Contact() {
                       <MapPin size={19} />
                     </span>
                     <span>
-                      <span className="block text-xs text-slate-500">Ubicación</span>
-                      <span className="mt-1 block text-sm text-slate-200">Valencia, Venezuela</span>
+                      <span className="block text-xs text-slate-500">{copy.contact.location}</span>
+                      <span className="mt-1 block text-sm text-slate-200">{copy.contact.locationValue}</span>
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-10 border-t border-white/10 pt-7">
-                  <p className="mb-4 text-xs font-medium text-slate-500">También puedes encontrarme en</p>
+                  <p className="mb-4 text-xs font-medium text-slate-500">{copy.contact.social}</p>
                   <div className="flex gap-3">
                     {socialLinks.map((social) => (
                       <a
@@ -213,26 +217,26 @@ export default function Contact() {
             </div>
 
             <div className="p-7 sm:p-10">
-              <h3 className="text-xl font-semibold text-slate-950 dark:text-white">Envíame un mensaje</h3>
-              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Normalmente respondo lo antes posible.</p>
+              <h3 className="text-xl font-semibold text-slate-950 dark:text-white">{copy.contact.formTitle}</h3>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{copy.contact.formSubtitle}</p>
 
               {!configLoaded ? (
                 <div className="flex justify-center py-20">
-                  <Loader2 className="h-7 w-7 animate-spin text-indigo-500" aria-label="Cargando formulario" />
+                  <Loader2 className="h-7 w-7 animate-spin text-indigo-500" aria-label={copy.contact.loading} />
                 </div>
               ) : !emailJSConfig?.publicKey ? (
                 <div className="mt-8 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300">
                   <AlertCircle size={20} className="shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold">Formulario no disponible</p>
-                    <p className="mt-1 text-sm leading-6">Mientras tanto, puedes escribirme directamente por email o WhatsApp.</p>
+                    <p className="text-sm font-semibold">{copy.contact.unavailableTitle}</p>
+                    <p className="mt-1 text-sm leading-6">{copy.contact.unavailableDescription}</p>
                   </div>
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} className="mt-8 space-y-5">
                   {status === "success" && (
                     <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
-                      <CheckCircle size={18} /> Mensaje enviado. Gracias por contactarme.
+                      <CheckCircle size={18} /> {copy.contact.success}
                     </div>
                   )}
                   {status === "error" && (
@@ -244,12 +248,12 @@ export default function Contact() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="user_name" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                        Nombre
+                        {copy.contact.name}
                       </label>
                       <Input
                         id="user_name"
                         name="user_name"
-                        placeholder="Tu nombre"
+                        placeholder={copy.contact.namePlaceholder}
                         value={formData.user_name}
                         onChange={handleChange}
                         className={`${inputClassName} ${errors.user_name ? "border-red-500" : ""}`}
@@ -265,7 +269,7 @@ export default function Contact() {
                         id="user_email"
                         name="user_email"
                         type="email"
-                        placeholder="tu@email.com"
+                        placeholder={copy.contact.emailPlaceholder}
                         value={formData.user_email}
                         onChange={handleChange}
                         className={`${inputClassName} ${errors.user_email ? "border-red-500" : ""}`}
@@ -277,12 +281,12 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor="message" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                      Mensaje
+                      {copy.contact.message}
                     </label>
                     <Textarea
                       id="message"
                       name="message"
-                      placeholder="Cuéntame sobre tu proyecto..."
+                      placeholder={copy.contact.messagePlaceholder}
                       value={formData.message}
                       onChange={handleChange}
                       rows={5}
@@ -299,11 +303,11 @@ export default function Contact() {
                   >
                     {status === "loading" ? (
                       <span className="flex items-center gap-2">
-                        <Loader2 size={17} className="animate-spin" /> Enviando...
+                        <Loader2 size={17} className="animate-spin" /> {copy.contact.sending}
                       </span>
                     ) : (
                       <span className="flex items-center gap-2">
-                        Enviar mensaje <Send size={16} />
+                        {copy.contact.send} <Send size={16} />
                       </span>
                     )}
                   </Button>

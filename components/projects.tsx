@@ -3,6 +3,8 @@
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react"
+import { useLanguage } from "./language-provider"
+import type { ProjectTranslationKey } from "@/lib/translations"
 
 const projects = [
   {
@@ -129,9 +131,27 @@ const projects = [
 
 type Project = (typeof projects)[number]
 
+const projectKeys: Record<number, ProjectTranslationKey> = {
+  8: "ubiko",
+  1: "digimed",
+  9: "ipAnalyzer",
+  10: "pdfConverter",
+  2: "clickOn",
+  3: "portfolio",
+  4: "movieApp",
+  5: "cerdoApp",
+  6: "dolarEstado",
+  7: "filterEmails",
+}
+
 export default function Projects() {
-  const featuredProject = projects.find((project) => project.featured)
-  const otherProjects = projects.filter((project) => !project.featured)
+  const { copy } = useLanguage()
+  const translatedProjects = projects.map((project) => ({
+    ...project,
+    ...copy.projects.items[projectKeys[project.id]],
+  }))
+  const featuredProject = translatedProjects.find((project) => project.featured)
+  const otherProjects = translatedProjects.filter((project) => !project.featured)
 
   return (
     <section id="projects" className="py-24 sm:py-28">
@@ -144,8 +164,8 @@ export default function Projects() {
           className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
         >
           <div className="max-w-2xl">
-            <p className="section-kicker">Trabajo seleccionado</p>
-            <h2 className="section-title">Proyectos que combinan producto y tecnología.</h2>
+            <p className="section-kicker">{copy.projects.kicker}</p>
+            <h2 className="section-title">{copy.projects.title}</h2>
           </div>
           <a
             href="https://github.com/Antonio-Naoki"
@@ -153,7 +173,7 @@ export default function Projects() {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
           >
-            Explorar GitHub <ArrowUpRight size={17} />
+            {copy.projects.explore} <ArrowUpRight size={17} />
           </a>
         </motion.div>
 
@@ -169,7 +189,7 @@ export default function Projects() {
               <div className="relative min-h-64 overflow-hidden sm:min-h-80 lg:min-h-[440px]">
                 <Image
                   src={featuredProject.image}
-                  alt={`Portada de ${featuredProject.title}`}
+                  alt={`${copy.projects.coverAlt} ${featuredProject.title}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 hover:scale-[1.02]"
@@ -177,7 +197,7 @@ export default function Projects() {
               </div>
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                 <div className="mb-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white">Proyecto actual</span>
+                  <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white">{copy.projects.current}</span>
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{featuredProject.type}</span>
                 </div>
                 <h3 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
@@ -211,24 +231,29 @@ export default function Projects() {
 }
 
 function ProjectLinks({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const { copy } = useLanguage()
+
   return (
     <div className={`mt-7 flex flex-wrap gap-3 ${featured ? "" : "mt-auto pt-1"}`}>
       <a
         href={project.github}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor="link"
         className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/5"
       >
-        <Github size={16} /> Ver código
+        <Github size={16} /> {copy.projects.code}
       </a>
       {project.live !== "#" && (
         <a
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
+          data-cursor="view"
+          data-cursor-label={copy.projects.openLabel}
           className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
         >
-          <ExternalLink size={16} /> Ver demo
+          <ExternalLink size={16} /> {copy.projects.demo}
         </a>
       )}
     </div>
@@ -236,6 +261,8 @@ function ProjectLinks({ project, featured = false }: { project: Project; feature
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { copy } = useLanguage()
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -247,7 +274,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900">
         <Image
           src={project.image}
-          alt={`Portada de ${project.title}`}
+          alt={`${copy.projects.coverAlt} ${project.title}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

@@ -12,7 +12,7 @@ const projects = [
     title: "Ubiko Mobile",
     description:
       "Proyecto en el que trabajo actualmente: aplicación inmobiliaria para descubrir y gestionar propiedades en Venezuela, con mapas interactivos, tours virtuales 360°, favoritos y notificaciones en tiempo real.",
-    image: "/images/ubiko.webp",
+    image: "/images/ubiko.svg",
     technologies: ["Flutter", "Dart", "Firebase", "Google Maps", "BLoC"],
     github: "https://github.com/Ubiko-C-A/Ubiko-Mobile/tree/develop",
     live: "https://play.google.com/store/apps/details?id=ve.com.ubiko.app",
@@ -24,7 +24,7 @@ const projects = [
     title: "DigiMedApp",
     description:
       "Sistema de gestión de consultas médicas con integración de inteligencia artificial para apoyar el diagnóstico predictivo.",
-    image: "https://i.postimg.cc/gcMmCWJC/img-2.jpg",
+    image: "/images/digimedapp.svg",
     technologies: ["Flutter", "Firebase", "GraphQL", "IA"],
     github: "https://github.com/Antonio-Naoki/digimedapp",
     live: "https://play.google.com/store/apps/details?id=app.priver.digimed",
@@ -60,7 +60,7 @@ const projects = [
     title: "ClickOnInformationDanger",
     description:
       "Demostración educativa sobre huella digital que muestra en tiempo real la información que los sitios web pueden recopilar de un dispositivo.",
-    image: "https://i.postimg.cc/9MKV80QL/imagen9.png",
+    image: "/images/clickon-information-danger.svg",
     technologies: ["HTML5", "CSS3", "JavaScript", "Geolocalización"],
     github: "https://github.com/Antonio-Naoki/ClickOnInformationDanger",
     live: "https://clickoninformationdanger.netlify.app",
@@ -72,7 +72,7 @@ const projects = [
     title: "Nuevo Portafolio Web",
     description:
       "Portafolio personal con diseño responsive, modo oscuro y animaciones discretas para presentar experiencia, proyectos y servicios.",
-    image: "https://i.postimg.cc/wv5grS8j/mg-3.png",
+    image: "/images/nuevo-portafolio-web.svg",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     github: "https://github.com/Antonio-Naoki/nuevo-portafolio-web",
     live: "https://antonio-morales.vercel.app/",

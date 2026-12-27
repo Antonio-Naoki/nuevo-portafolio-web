@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#10b981"/>
+      <stop offset=".48" stop-color="#00b985"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#34d399"/>
+      <stop offset=".55" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#d1fae5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#d1fae5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#064e3b" flood-opacity=".25"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="210" cy="60" r="500" fill="url(#light)"/>
+  <circle cx="1100" cy="760" r="520" fill="url(#light)" opacity=".35"/>
+  <circle cx="1130" cy="70" r="280" fill="#ecfdf5" fill-opacity=".045"/>
+
+  <g fill="none" stroke="#d1fae5" stroke-width="3" opacity=".09">
+    <path d="m-70 650 290-195 170 110 190-115 190 115 240-195 250 160"/>
+    <path d="m-90 705 290-195 170 110 190-115 190 115 240-195 250 160"/>
+    <path d="m220 455 0 95 170 110 190-115v-95"/>
+    <path d="m1030 370 0 90-180 120"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="405" y="92" width="390" height="390" rx="96" fill="#d1fae5" fill-opacity=".16"/>
+    <rect x="430" y="117" width="340" height="340" rx="76" fill="url(#icon)"/>
+    <rect x="442" y="129" width="316" height="316" rx="66" fill="none" stroke="#ecfdf5" stroke-opacity=".16" stroke-width="3"/>
+    <g fill="#fff">
+      <path d="M500 265 560 205v145h-50v-85z"/>
+      <path d="M640 205 700 265h-10v35L590 395h-80l40-45h90z"/>
+    </g>
+  </g>
+
+  <text x="600" y="602" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-4">Ubiko</text>
+  <text x="600" y="674" text-anchor="middle" fill="#d1fae5" font-family="Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="6">ENCUENTRA TU PRÓXIMO HOGAR</text>
+</svg>

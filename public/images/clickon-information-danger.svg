@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#100b1f"/>
+      <stop offset=".55" stop-color="#30123f"/>
+      <stop offset="1" stop-color="#111c3f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e879f9" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#e879f9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#f0abfc" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="675" rx="36" fill="url(#grid)"/>
+  <circle cx="936" cy="294" r="350" fill="url(#glow)"/>
+  <circle cx="70" cy="680" r="270" fill="#fb7185" fill-opacity=".06"/>
+
+  <text x="64" y="192" fill="#fff" font-family="Arial, sans-serif" font-size="66" font-weight="800">CLICKON</text>
+  <text x="64" y="258" fill="#fff" font-family="Arial, sans-serif" font-size="54" font-weight="700">INFORMATION</text>
+  <text x="64" y="328" fill="url(#accent)" font-family="Arial, sans-serif" font-size="68" font-weight="800">DANGER</text>
+  <text x="64" y="383" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="24">Tu huella digital, visible en tiempo real</text>
+
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <rect x="64" y="438" width="112" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#fb7185" stroke-opacity=".35"/>
+    <text x="86" y="471" fill="#ffe4e6">HTML5</text>
+    <rect x="190" y="438" width="102" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#c084fc" stroke-opacity=".35"/>
+    <text x="214" y="471" fill="#f3e8ff">CSS3</text>
+    <rect x="306" y="438" width="154" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#c084fc" stroke-opacity=".35"/>
+    <text x="329" y="471" fill="#f3e8ff">JavaScript</text>
+    <rect x="64" y="504" width="190" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#67e8f9" stroke-opacity=".3"/>
+    <text x="85" y="537" fill="#cffafe">Geolocalización</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="650" y="88" width="486" height="424" rx="28" fill="#111127" stroke="#f0abfc" stroke-opacity=".24"/>
+    <path d="M650 144h486" stroke="#f0abfc" stroke-opacity=".18"/>
+    <circle cx="686" cy="116" r="7" fill="#fb7185"/>
+    <circle cx="710" cy="116" r="7" fill="#facc15"/>
+    <circle cx="734" cy="116" r="7" fill="#4ade80"/>
+    <rect x="782" y="101" width="310" height="30" rx="15" fill="#ffffff" fill-opacity=".05"/>
+    <circle cx="804" cy="116" r="5" fill="#4ade80"/>
+    <text x="820" y="122" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">conexión segura</text>
+
+    <g transform="translate(893 304)">
+      <circle r="135" fill="none" stroke="#e879f9" stroke-opacity=".12" stroke-width="2"/>
+      <circle r="105" fill="none" stroke="#fb7185" stroke-opacity=".17" stroke-width="2"/>
+      <path d="M0-91 78-62v67c0 63-38 103-78 121-40-18-78-58-78-121V-62z" fill="#26173d" stroke="url(#accent)" stroke-width="4"/>
+      <path d="M-45 3c12-28 30-42 45-42s33 14 45 42C33 31 15 45 0 45S-33 31-45 3z" fill="none" stroke="#f5d0fe" stroke-width="4"/>
+      <circle cy="3" r="17" fill="#fb7185"/>
+      <circle cy="3" r="7" fill="#fff"/>
+      <path d="M-94-69h26M68-69h26M-94 72h26M68 72h26" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g font-family="Consolas, monospace" font-size="16">
+      <rect x="676" y="177" width="128" height="40" rx="12" fill="#0f766e" fill-opacity=".18" stroke="#2dd4bf" stroke-opacity=".4"/>
+      <circle cx="696" cy="197" r="5" fill="#2dd4bf"/>
+      <text x="710" y="203" fill="#ccfbf1">IP visible</text>
+      <rect x="971" y="177" width="138" height="40" rx="12" fill="#9d174d" fill-opacity=".18" stroke="#fb7185" stroke-opacity=".4"/>
+      <text x="990" y="203" fill="#ffe4e6">Dispositivo</text>
+      <rect x="684" y="421" width="140" height="40" rx="12" fill="#6b21a8" fill-opacity=".2" stroke="#c084fc" stroke-opacity=".4"/>
+      <text x="704" y="447" fill="#f3e8ff">Ubicación</text>
+      <rect x="967" y="421" width="142" height="40" rx="12" fill="#9d174d" fill-opacity=".18" stroke="#fb7185" stroke-opacity=".4"/>
+      <text x="988" y="447" fill="#ffe4e6">Navegador</text>
+    </g>
+  </g>
+
+  <rect x="650" y="542" width="486" height="66" rx="18" fill="#0b0b1b" fill-opacity=".9" stroke="#fb7185" stroke-opacity=".35"/>
+  <circle cx="687" cy="575" r="9" fill="#4ade80"/>
+  <text x="713" y="583" fill="#f5d0fe" font-family="Consolas, monospace" font-size="21">HUELLA DIGITAL DETECTADA</text>
+  <path d="m1080 568 12 12 22-24" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

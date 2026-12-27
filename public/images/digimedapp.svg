@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0ea5e9"/>
+      <stop offset=".48" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#bae6fd" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#172554" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="210" cy="60" r="500" fill="url(#light)"/>
+  <circle cx="1100" cy="760" r="520" fill="url(#light)" opacity=".35"/>
+  <circle cx="1130" cy="70" r="280" fill="#dbeafe" fill-opacity=".045"/>
+
+  <g fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".075">
+    <path d="M-60 570h170l40-72 54 132 58-188 52 128h120"/>
+    <path d="M816 570h118l48-112 58 164 54-118 46 66h120"/>
+    <path d="M105 160h58m-29-29v58M1030 250h58m-29-29v58"/>
+    <circle cx="148" cy="160" r="72"/>
+    <circle cx="1059" cy="250" r="72"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="405" y="92" width="390" height="390" rx="96" fill="#dbeafe" fill-opacity=".16"/>
+    <rect x="430" y="117" width="340" height="340" rx="76" fill="url(#icon)"/>
+    <rect x="442" y="129" width="316" height="316" rx="66" fill="none" stroke="#eff6ff" stroke-opacity=".16" stroke-width="3"/>
+    <g fill="#fff">
+      <circle cx="600" cy="212" r="29"/>
+      <circle cx="520" cy="292" r="29"/>
+      <circle cx="600" cy="292" r="29"/>
+      <circle cx="680" cy="292" r="29"/>
+      <circle cx="600" cy="372" r="29"/>
+    </g>
+  </g>
+
+  <text x="600" y="602" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-4">DigiMed</text>
+  <text x="600" y="674" text-anchor="middle" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="6">MEDICINA DIGITAL PREDICTIVA</text>
+</svg>

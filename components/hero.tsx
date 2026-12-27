@@ -18,6 +18,7 @@ const technologies = [
     name: "Firebase",
     icon: "https://imgs.search.brave.com/h8NLxguPIroQtmJ80y4WibxR8nfrsYIG_ZIJyG0676A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9taXJv/Lm1lZGl1bS5jb20v/djIvMSpEb2VKMFZM/dEowVFg5eVpkd19G/RmZnLnBuZw",
   },
+  { name: "Google Cloud", icon: "/images/google-cloud.svg" },
   { name: "Android", icon: "/images/android.svg" },
   {
     name: "Git",

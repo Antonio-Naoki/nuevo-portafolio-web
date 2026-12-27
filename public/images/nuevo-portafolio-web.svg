@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070b1c"/>
+      <stop offset=".55" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#171b38"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6366f1" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#a5b4fc" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#020617" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="675" rx="36" fill="url(#grid)"/>
+  <circle cx="900" cy="290" r="360" fill="url(#glow)"/>
+  <circle cx="110" cy="660" r="270" fill="#22d3ee" fill-opacity=".055"/>
+
+  <text x="64" y="192" fill="#fff" font-family="Arial, sans-serif" font-size="60" font-weight="700">NUEVO</text>
+  <text x="64" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="58" font-weight="800">PORTAFOLIO</text>
+  <text x="64" y="334" fill="url(#accent)" font-family="Arial, sans-serif" font-size="74" font-weight="800">WEB</text>
+  <text x="64" y="389" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="24">Diseño responsive, modo oscuro</text>
+  <text x="64" y="423" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="24">y animaciones discretas</text>
+
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <rect x="64" y="474" width="124" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#818cf8" stroke-opacity=".4"/>
+    <text x="86" y="507" fill="#e0e7ff">Next.js</text>
+    <rect x="202" y="474" width="158" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#22d3ee" stroke-opacity=".35"/>
+    <text x="222" y="507" fill="#cffafe">TypeScript</text>
+    <rect x="64" y="540" width="174" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#22d3ee" stroke-opacity=".35"/>
+    <text x="85" y="573" fill="#cffafe">Tailwind CSS</text>
+    <rect x="252" y="540" width="184" height="50" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#c084fc" stroke-opacity=".35"/>
+    <text x="272" y="573" fill="#f3e8ff">Framer Motion</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="592" y="78" width="544" height="474" rx="28" fill="#11152d" stroke="#a5b4fc" stroke-opacity=".3"/>
+    <path d="M592 136h544" stroke="#a5b4fc" stroke-opacity=".18"/>
+    <circle cx="628" cy="107" r="7" fill="#fb7185"/>
+    <circle cx="652" cy="107" r="7" fill="#facc15"/>
+    <circle cx="676" cy="107" r="7" fill="#4ade80"/>
+    <rect x="735" y="93" width="350" height="29" rx="14.5" fill="#ffffff" fill-opacity=".05"/>
+    <path d="M754 106v8m-4-4h8" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+    <text x="769" y="113" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">antonio-morales.vercel.app</text>
+
+    <rect x="593" y="137" width="542" height="414" rx="27" fill="url(#screen)"/>
+    <rect x="593" y="137" width="542" height="52" fill="#ffffff" fill-opacity=".025"/>
+    <circle cx="628" cy="163" r="14" fill="url(#accent)"/>
+    <text x="621" y="169" fill="#fff" font-family="Arial, sans-serif" font-size="14" font-weight="800">AM</text>
+    <g fill="#94a3b8" font-family="Arial, sans-serif" font-size="13">
+      <text x="818" y="168">Sobre mí</text>
+      <text x="892" y="168">Proyectos</text>
+      <text x="976" y="168">Contacto</text>
+    </g>
+    <rect x="1052" y="150" width="52" height="26" rx="13" fill="#6366f1"/>
+    <text x="1065" y="168" fill="#fff" font-family="Arial, sans-serif" font-size="11" font-weight="700">CV</text>
+
+    <text x="634" y="247" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="800">Antonio Morales.</text>
+    <text x="634" y="281" fill="#818cf8" font-family="Arial, sans-serif" font-size="22" font-weight="700">Desarrollador de software.</text>
+    <rect x="634" y="306" width="255" height="8" rx="4" fill="#475569" fill-opacity=".65"/>
+    <rect x="634" y="325" width="220" height="8" rx="4" fill="#475569" fill-opacity=".45"/>
+    <rect x="634" y="358" width="130" height="38" rx="19" fill="#6366f1"/>
+    <text x="658" y="383" fill="#fff" font-family="Arial, sans-serif" font-size="14" font-weight="700">Ver proyectos</text>
+    <rect x="777" y="358" width="108" height="38" rx="19" fill="#ffffff" fill-opacity=".04" stroke="#94a3b8" stroke-opacity=".35"/>
+    <text x="800" y="383" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14">Contacto</text>
+
+    <rect x="937" y="220" width="148" height="176" rx="24" fill="#6366f1" fill-opacity=".12" stroke="#818cf8" stroke-opacity=".3"/>
+    <circle cx="1011" cy="276" r="38" fill="url(#accent)" fill-opacity=".85"/>
+    <circle cx="1011" cy="268" r="14" fill="#e0e7ff"/>
+    <path d="M984 305c5-19 17-28 27-28s22 9 27 28" fill="#e0e7ff"/>
+    <rect x="963" y="334" width="96" height="8" rx="4" fill="#a5b4fc" fill-opacity=".5"/>
+    <rect x="975" y="354" width="72" height="8" rx="4" fill="#a5b4fc" fill-opacity=".3"/>
+
+    <path d="M634 436h451" stroke="#a5b4fc" stroke-opacity=".16"/>
+    <text x="634" y="468" fill="#94a3b8" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">TECNOLOGÍAS</text>
+    <g fill="#e0e7ff" font-family="Arial, sans-serif" font-size="12">
+      <rect x="634" y="486" width="72" height="30" rx="15" fill="#818cf8" fill-opacity=".12"/>
+      <text x="649" y="506">Flutter</text>
+      <rect x="716" y="486" width="76" height="30" rx="15" fill="#22d3ee" fill-opacity=".1"/>
+      <text x="731" y="506">Python</text>
+      <rect x="802" y="486" width="82" height="30" rx="15" fill="#818cf8" fill-opacity=".12"/>
+      <text x="816" y="506">Firebase</text>
+      <rect x="894" y="486" width="98" height="30" rx="15" fill="#22d3ee" fill-opacity=".1"/>
+      <text x="907" y="506">Google Cloud</text>
+    </g>
+  </g>
+
+  <g transform="translate(1056 575)">
+    <rect x="-116" y="-29" width="232" height="58" rx="18" fill="#0b1026" stroke="#22d3ee" stroke-opacity=".4"/>
+    <circle cx="-84" r="14" fill="#22d3ee" fill-opacity=".15"/>
+    <path d="m-90 0 5 5 9-11" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-58" y="6" fill="#cffafe" font-family="Arial, sans-serif" font-size="17" font-weight="700">100% responsive</text>
+  </g>
+</svg>

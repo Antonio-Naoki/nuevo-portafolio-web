@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react"
+import { ArrowUpRight, ExternalLink } from "lucide-react"
 import { useLanguage } from "./language-provider"
 import type { ProjectTranslationKey } from "@/lib/translations"
 
@@ -28,6 +28,17 @@ const projects = [
     technologies: ["Flutter", "Firebase", "GraphQL", "IA"],
     github: "https://github.com/Antonio-Naoki/digimedapp",
     live: "https://play.google.com/store/apps/details?id=app.priver.digimed",
+    type: "Aplicación móvil (Flutter)",
+    featured: false,
+  },
+  {
+    id: 11,
+    title: "Quo",
+    description:
+      "Aplicación financiera para pagar compras y servicios en cuotas sin intereses, con plazos flexibles y una cuota inicial mínima.",
+    image: "/images/quo.png",
+    technologies: ["Flutter"],
+    live: "https://play.google.com/store/apps/details?id=com.menoroigual.app",
     type: "Aplicación móvil (Flutter)",
     featured: false,
   },
@@ -134,6 +145,7 @@ type Project = (typeof projects)[number]
 const projectKeys: Record<number, ProjectTranslationKey> = {
   8: "ubiko",
   1: "digimed",
+  11: "quo",
   9: "ipAnalyzer",
   10: "pdfConverter",
   2: "clickOn",
@@ -235,15 +247,6 @@ function ProjectLinks({ project, featured = false }: { project: Project; feature
 
   return (
     <div className={`mt-7 flex flex-wrap gap-3 ${featured ? "" : "mt-auto pt-1"}`}>
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cursor="link"
-        className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/5"
-      >
-        <Github size={16} /> {copy.projects.code}
-      </a>
       {project.live !== "#" && (
         <a
           href={project.live}
@@ -271,13 +274,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true }}
       className="surface-card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-slate-950/5 dark:hover:border-indigo-400/30"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900">
+      <div
+        className={`relative aspect-[16/9] overflow-hidden ${
+          project.id === 11
+            ? "bg-gradient-to-br from-lime-100 via-white to-cyan-100 dark:from-lime-950 dark:via-slate-900 dark:to-cyan-950"
+            : "bg-slate-100 dark:bg-slate-900"
+        }`}
+      >
         <Image
           src={project.image}
           alt={`${copy.projects.coverAlt} ${project.title}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={`${project.id === 11 ? "object-contain p-10 sm:p-12" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.03]`}
         />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">

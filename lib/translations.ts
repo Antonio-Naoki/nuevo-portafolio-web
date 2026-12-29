@@ -65,8 +65,7 @@ export const translations = {
       title: "Proyectos que combinan producto y tecnología.",
       explore: "Explorar GitHub",
       current: "Proyecto actual",
-      code: "Ver código",
-      demo: "Ver demo",
+      demo: "Ver",
       openLabel: "Abrir",
       coverAlt: "Portada de",
       items: {
@@ -76,6 +75,10 @@ export const translations = {
         },
         digimed: {
           description: "Sistema de gestión de consultas médicas con integración de inteligencia artificial para apoyar el diagnóstico predictivo.",
+          type: "Aplicación móvil (Flutter)",
+        },
+        quo: {
+          description: "Aplicación financiera para pagar compras y servicios en cuotas sin intereses, con plazos flexibles y una cuota inicial mínima.",
           type: "Aplicación móvil (Flutter)",
         },
         ipAnalyzer: {
@@ -237,8 +240,7 @@ export const translations = {
       title: "Projects that combine product and technology.",
       explore: "Explore GitHub",
       current: "Current project",
-      code: "View code",
-      demo: "View demo",
+      demo: "View",
       openLabel: "Open",
       coverAlt: "Cover of",
       items: {
@@ -248,6 +250,10 @@ export const translations = {
         },
         digimed: {
           description: "Medical consultation management system with artificial intelligence integration to support predictive diagnosis.",
+          type: "Mobile application (Flutter)",
+        },
+        quo: {
+          description: "Financial app for paying for purchases and services in interest-free installments, with flexible terms and a minimum down payment.",
           type: "Mobile application (Flutter)",
         },
         ipAnalyzer: {

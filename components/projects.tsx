@@ -281,13 +281,27 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             : "bg-slate-100 dark:bg-slate-900"
         }`}
       >
-        <Image
-          src={project.image}
-          alt={`${copy.projects.coverAlt} ${project.title}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className={`${project.id === 11 ? "object-contain p-10 sm:p-12" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.03]`}
-        />
+        {project.id === 11 ? (
+          <div className="absolute inset-0 p-10 sm:p-12">
+            <div className="relative mx-auto aspect-square h-full overflow-hidden rounded-[2rem]">
+              <Image
+                src={project.image}
+                alt={`${copy.projects.coverAlt} ${project.title}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
+        ) : (
+          <Image
+            src={project.image}
+            alt={`${copy.projects.coverAlt} ${project.title}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="mb-3 text-xs font-medium text-indigo-600 dark:text-indigo-400">{project.type}</p>

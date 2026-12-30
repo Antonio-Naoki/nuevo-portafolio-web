@@ -19,13 +19,18 @@ export default function About() {
             viewport={{ once: true }}
             className="relative mx-auto w-full max-w-md lg:mx-0"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-slate-200 dark:bg-slate-800">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-slate-200/80 bg-gradient-to-br from-slate-200 via-slate-300 to-indigo-200 shadow-xl shadow-slate-950/5 dark:border-white/10 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950 dark:shadow-none">
+              <div
+                className="absolute left-1/2 top-[18%] h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-400/30 blur-3xl dark:bg-indigo-500/20"
+                aria-hidden="true"
+              />
               <Image
                 src="/imagen-about.jpeg"
                 alt={copy.about.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover object-center"
+                unoptimized
               />
             </div>
           </motion.div>

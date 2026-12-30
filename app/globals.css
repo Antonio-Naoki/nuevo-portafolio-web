@@ -103,6 +103,17 @@
       linear-gradient(to bottom, rgb(100 116 139 / 0.08) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: linear-gradient(to bottom, black, transparent 85%);
+    animation: hero-grid-pan 5.25s linear infinite;
+  }
+
+  @keyframes hero-grid-pan {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: -56px -56px;
+    }
   }
 }
 

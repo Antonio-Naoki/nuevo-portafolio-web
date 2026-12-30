@@ -33,11 +33,14 @@ const technologies = [
     icon: "https://imgs.search.brave.com/G8i_afQAUJrPfFD6fKm5AQSmWNRN76ZRTPkR_V8uujo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG40/Lmljb25maW5kZXIu/Y29tL2RhdGEvaWNv/bnMvbG9nb3MtYW5k/LWJyYW5kcy81MTIv/OTdfRG9ja2VyX2xv/Z29fbG9nb3MtNTEy/LnBuZw",
   },
   { name: "JavaScript", icon: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" },
+  { name: "React", icon: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" },
+  { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
   { name: "Gemini", icon: "/images/gemini.svg" },
   { name: "Supabase", icon: "/images/supabase.svg" },
   { name: "Claude", icon: "/images/claude.svg" },
   { name: "Linux", icon: "/images/linux.svg" },
   { name: "SEO", icon: "/images/seo.svg" },
+  { name: "UI/UX", icon: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" },
 ]
 
 const serviceIcons = [Smartphone, Globe2, Sparkles]

@@ -20,8 +20,8 @@
       <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity=".5"/>
     </filter>
   </defs>
-  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
-  <rect width="1200" height="675" rx="36" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
   <circle cx="936" cy="294" r="350" fill="url(#glow)"/>
   <circle cx="70" cy="680" r="270" fill="#fb7185" fill-opacity=".06"/>
 

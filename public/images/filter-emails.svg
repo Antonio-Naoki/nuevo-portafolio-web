@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset=".55" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c084fc" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#d8b4fe" stroke-opacity=".05"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="675" rx="36" fill="url(#grid)"/>
+  <circle cx="930" cy="310" r="360" fill="url(#glow)"/>
+  <circle cx="90" cy="655" r="270" fill="#818cf8" fill-opacity=".07"/>
+
+  <text x="64" y="190" fill="#fff" font-family="Arial, sans-serif" font-size="78" font-weight="700">FILTER</text>
+  <text x="64" y="282" fill="url(#accent)" font-family="Arial, sans-serif" font-size="86" font-weight="800">EMAILS</text>
+  <text x="64" y="355" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="30">De Excel a contactos listos</text>
+  <text x="64" y="402" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="30">para tus campañas.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="624" y="62" width="512" height="238" rx="26" fill="#f8fafc"/>
+    <rect x="624" y="62" width="512" height="58" rx="26" fill="#ecfdf5"/>
+    <path d="M624 96v24h512V96" fill="#ecfdf5"/>
+    <rect x="646" y="76" width="32" height="32" rx="8" fill="#059669"/>
+    <path d="M654 84h16v16h-16zm0 8h16m-8-8v16" fill="none" stroke="#fff" stroke-width="1.7"/>
+    <text x="691" y="99" fill="#065f46" font-family="Arial, sans-serif" font-size="18" font-weight="700">contactos.xlsx</text>
+    <rect x="1010" y="77" width="98" height="30" rx="15" fill="#059669" fill-opacity=".1"/>
+    <text x="1030" y="98" fill="#047857" font-family="Arial, sans-serif" font-size="14" font-weight="700">ENTRADA</text>
+
+    <rect x="646" y="140" width="468" height="34" fill="#e2e8f0"/>
+    <text x="664" y="163" fill="#475569" font-family="Arial, sans-serif" font-size="14" font-weight="700">NOMBRE</text>
+    <text x="802" y="163" fill="#475569" font-family="Arial, sans-serif" font-size="14" font-weight="700">CORREO ELECTRÓNICO</text>
+    <g font-family="Arial, sans-serif" font-size="15">
+      <text x="664" y="205" fill="#64748b">Ana</text>
+      <text x="802" y="205" fill="#334155">ana@email.com</text>
+      <text x="664" y="245" fill="#64748b">Luis</text>
+      <text x="802" y="245" fill="#334155">luis@email.com</text>
+      <text x="664" y="281" fill="#64748b">Ana</text>
+      <text x="802" y="281" fill="#94a3b8">ana@email.com</text>
+    </g>
+    <path d="M782 140v140M646 180h468M646 220h468M646 260h468" stroke="#cbd5e1"/>
+    <rect x="646" y="260" width="468" height="26" fill="#fef2f2" fill-opacity=".65"/>
+    <circle cx="1083" cy="273" r="9" fill="#fee2e2"/>
+    <path d="m1080 270 6 6m0-6-6 6" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(880 330)">
+    <circle r="29" fill="#312e81" stroke="#d8b4fe" stroke-width="2"/>
+    <path d="M-12-10h24L4 2v10l-8 5V2z" fill="none" stroke="#f3e8ff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-48 0h-36m60 0h48" stroke="#c084fc" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>
+  </g>
+  <rect x="635" y="315" width="158" height="32" rx="16" fill="#111827" stroke="#c084fc" stroke-opacity=".35"/>
+  <text x="654" y="337" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="13" font-weight="700">SIN DUPLICADOS</text>
+  <rect x="958" y="315" width="156" height="32" rx="16" fill="#111827" stroke="#c084fc" stroke-opacity=".35"/>
+  <text x="979" y="337" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="13" font-weight="700">FORMATO VÁLIDO</text>
+
+  <g filter="url(#shadow)">
+    <rect x="624" y="371" width="512" height="240" rx="26" fill="#11152d" stroke="#d8b4fe" stroke-opacity=".28"/>
+    <circle cx="654" cy="407" r="13" fill="url(#accent)"/>
+    <path d="m649 407 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="679" y="414" fill="#fff" font-family="Arial, sans-serif" font-size="19" font-weight="700">Correos procesados</text>
+    <rect x="1000" y="390" width="108" height="32" rx="16" fill="#4ade80" fill-opacity=".1"/>
+    <text x="1020" y="412" fill="#bbf7d0" font-family="Arial, sans-serif" font-size="13" font-weight="700">LISTOS</text>
+    <path d="M624 440h512" stroke="#d8b4fe" stroke-opacity=".12"/>
+
+    <g font-family="Arial, sans-serif" font-size="17">
+      <rect x="648" y="460" width="464" height="52" rx="12" fill="#fff" fill-opacity=".04"/>
+      <circle cx="677" cy="486" r="12" fill="#4ade80" fill-opacity=".12"/>
+      <path d="m671 486 4 4 8-9" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="704" y="492" fill="#e2e8f0">ana@email.com</text>
+      <rect x="1003" y="473" width="82" height="26" rx="13" fill="#a78bfa" fill-opacity=".12"/>
+      <text x="1022" y="491" fill="#ddd6fe" font-size="12" font-weight="700">VÁLIDO</text>
+
+      <rect x="648" y="524" width="464" height="52" rx="12" fill="#fff" fill-opacity=".04"/>
+      <circle cx="677" cy="550" r="12" fill="#4ade80" fill-opacity=".12"/>
+      <path d="m671 550 4 4 8-9" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="704" y="556" fill="#e2e8f0">luis@email.com</text>
+      <rect x="1003" y="537" width="82" height="26" rx="13" fill="#a78bfa" fill-opacity=".12"/>
+      <text x="1022" y="555" fill="#ddd6fe" font-size="12" font-weight="700">VÁLIDO</text>
+    </g>
+  </g>
+</svg>

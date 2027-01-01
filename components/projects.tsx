@@ -118,8 +118,7 @@ const projects = [
     id: 6,
     title: "Dolar Estado VE",
     description: "Extrae y muestra tasas de cambio del dólar (BCV y paralelo) en tiempo real.",
-    image:
-      "https://imgs.search.brave.com/jgxufkBD-A3mGcqRzKNOb8G0VREazbQEtVEqhd169Q0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTUy/MjI0MDE4MS9waG90/by91cy0xLWRvbGxh/ci1iaWxsLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1BTXZQ/S1I0MmNHN1RWWS14/VTBpOTk1TFpxUmN0/UjZRTG1OcUM3VHdj/RERFPQ",
+    image: "/images/dolar-estado-ve.svg",
     technologies: ["Python", "BeautifulSoup", "Requests"],
     github: "https://github.com/Antonio-Naoki/dolar_estado_ve",
     live: "#",
@@ -130,8 +129,7 @@ const projects = [
     id: 7,
     title: "Filter Emails",
     description: "Limpia y formatea archivos Excel (.xlsx) para gestión de correos masivos.",
-    image:
-      "https://imgs.search.brave.com/L0uDTnOBUPxkY5Voip1y-SfZ_4LDBziiQN1vPQL4B98/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTYw/OTQ4NzMxL3Bob3Rv/L2tleWJvYXJkLW1l/c3NhZ2UtbWFpbC5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/REhubzNNX2NQSUd4/cjhRdHA4M0tSVmVB/VXIxRjFPSDRaa0xV/TFhqWGtWWT0",
+    image: "/images/filter-emails.svg",
     technologies: ["Flask", "Firebase", "Pandas"],
     github: "https://github.com/Antonio-Naoki/filter-emails",
     live: "#",

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07131a"/>
+      <stop offset=".55" stop-color="#0b2a2b"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#34d399" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#6ee7b7" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#020617" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="675" rx="36" fill="url(#grid)"/>
+  <circle cx="906" cy="300" r="360" fill="url(#glow)"/>
+  <circle cx="85" cy="650" r="260" fill="#22d3ee" fill-opacity=".05"/>
+
+  <text x="64" y="190" fill="#fff" font-family="Arial, sans-serif" font-size="78" font-weight="700">DÓLAR</text>
+  <text x="64" y="282" fill="url(#accent)" font-family="Arial, sans-serif" font-size="82" font-weight="800">ESTADO VE</text>
+  <text x="64" y="355" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="31">Tasas BCV y paralelo</text>
+  <text x="64" y="402" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="31">en un solo vistazo.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="610" y="62" width="526" height="548" rx="30" fill="#0c1724" stroke="#6ee7b7" stroke-opacity=".28"/>
+    <circle cx="650" cy="103" r="16" fill="url(#accent)"/>
+    <text x="644" y="110" fill="#06251e" font-family="Arial, sans-serif" font-size="20" font-weight="800">$</text>
+    <text x="679" y="110" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Dolar Estado VE</text>
+    <rect x="948" y="84" width="148" height="36" rx="18" fill="#34d399" fill-opacity=".1"/>
+    <circle cx="970" cy="102" r="5" fill="#4ade80"/>
+    <text x="984" y="108" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="13" font-weight="700">EN TIEMPO REAL</text>
+    <path d="M610 140h526" stroke="#94a3b8" stroke-opacity=".14"/>
+
+    <text x="650" y="181" fill="#94a3b8" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">TASAS DE CAMBIO</text>
+    <rect x="650" y="203" width="212" height="126" rx="20" fill="#fff" fill-opacity=".04" stroke="#34d399" stroke-opacity=".25"/>
+    <circle cx="680" cy="234" r="12" fill="#34d399" fill-opacity=".15"/>
+    <path d="m674 234 4 4 8-9" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="704" y="241" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="19" font-weight="700">BCV</text>
+    <text x="676" y="286" fill="#fff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Bs / USD</text>
+    <text x="676" y="311" fill="#94a3b8" font-family="Arial, sans-serif" font-size="14">Tasa oficial</text>
+
+    <rect x="884" y="203" width="212" height="126" rx="20" fill="#fff" fill-opacity=".04" stroke="#22d3ee" stroke-opacity=".25"/>
+    <circle cx="914" cy="234" r="12" fill="#22d3ee" fill-opacity=".15"/>
+    <path d="M908 234h12m-5-5 5 5-5 5" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="938" y="241" fill="#a5f3fc" font-family="Arial, sans-serif" font-size="18" font-weight="700">PARALELO</text>
+    <text x="910" y="286" fill="#fff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Bs / USD</text>
+    <text x="910" y="311" fill="#94a3b8" font-family="Arial, sans-serif" font-size="14">Tasa del mercado</text>
+
+    <rect x="650" y="353" width="446" height="178" rx="20" fill="#07131a" fill-opacity=".65" stroke="#94a3b8" stroke-opacity=".14"/>
+    <text x="674" y="387" fill="#94a3b8" font-family="Arial, sans-serif" font-size="14" font-weight="700">EVOLUCIÓN DE LAS TASAS</text>
+    <g stroke="#94a3b8" stroke-opacity=".1">
+      <path d="M674 418h398M674 454h398M674 490h398"/>
+      <path d="M716 405v102M816 405v102M916 405v102M1016 405v102"/>
+    </g>
+    <path d="M674 482c36-4 50-27 81-24s44 12 76-4 45-44 76-34 46 27 79 8 49-22 86-29" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+    <path d="M674 499c35-9 57-8 83-22s52-6 77-17 48-7 77-21 50-9 79-25 48-8 82-19" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1072" cy="399" r="6" fill="#22d3ee"/>
+    <circle cx="1072" cy="395" r="6" fill="#34d399"/>
+
+    <path d="M651 567a12 12 0 1 1 4 9m-4-18v10h10" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="680" y="579" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="16">Extracción y actualización automática</text>
+  </g>
+</svg>
